@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobalto Play · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0A0E18;--panel:#0F1628;--card:#141B2D;--line:#1C2437;--line2:#1F2A42;--text:#E8ECF5;--muted:#9AA6BF;--dim:#5C6883;--blue:#2F6BFF;--cyan:#3FD0FF;--gold:#F5C451}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--cyan)}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 40px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--bg)}
+.wordmark{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:20px}
+.wordmark span{color:var(--cyan)}
+.badge{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:4px 8px;border-radius:6px}
+.topnav{display:flex;gap:26px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.actions{display:flex;gap:10px}
+.btn-ghost{font-size:14px;font-weight:600;color:var(--text);background:transparent;border:1px solid #2A3550;border-radius:10px;padding:10px 18px}
+.btn-primary{font-size:14px;font-weight:600;color:#fff;background:var(--blue);border:none;border-radius:10px;padding:10px 18px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.side .label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 8px 10px}
+.side a{padding:10px 12px;border-radius:10px;color:var(--muted)}
+.side a.active{background:var(--card);color:var(--text)}
+.side hr{border:0;height:1px;background:var(--line);margin:14px 0}
+.main{min-width:0;padding:32px 40px 48px;display:flex;flex-direction:column;gap:56px}
+.hero{position:relative;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);padding:48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(47,107,255,.35),transparent 70%);pointer-events:none}
+.hero-text{position:relative;display:flex;flex-direction:column;gap:18px}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;color:var(--cyan);border:1px solid #1F4A7A;padding:5px 10px;border-radius:999px}
+.hero h1{margin:0;font-size:52px;line-height:1.05;font-weight:700}
+.hero p{margin:0;font-size:16px;line-height:1.6;color:var(--muted);max-width:520px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn-big{font-size:15px;font-weight:700;color:#fff;background:var(--blue);border:none;border-radius:12px;padding:14px 24px}
+.btn-big-ghost{font-size:15px;font-weight:600;color:var(--text);background:transparent;border:1px solid #2A3550;border-radius:12px;padding:14px 24px}
+.hero-cards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.card small{font-size:12px;color:var(--dim)}
+.card .big{font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.card .title{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:700}
+.card .sub{font-size:12px;color:var(--muted)}
+.card.promo{grid-column:span 2;background:linear-gradient(120deg,#1B3A7A,var(--panel));border-color:#1F4A7A;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:28px;font-weight:700}
+.note{margin:6px 0 0;font-size:13px;color:var(--dim)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid #2A3550;color:var(--muted)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.match .meta{font-size:12px;color:var(--dim)}
+.match .meta.live{color:var(--cyan);font-weight:600}
+.match .name{font-size:15px;font-weight:600}
+.odds{display:grid;gap:8px}
+.odds.three{grid-template-columns:repeat(3,1fr)}
+.odds.two{grid-template-columns:repeat(2,1fr)}
+.odd{font-size:13px;color:var(--text);background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.odd span{color:var(--dim);font-size:11px}
+.odd b{font-weight:700;font-variant-numeric:tabular-nums}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.game{aspect-ratio:3/4;border-radius:14px;border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.game .tag{font-size:11px;color:var(--text);background:rgba(10,14,24,.5);padding:3px 8px;border-radius:6px;align-self:flex-start}
+.game .gname{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:700}
+.g1{background:linear-gradient(160deg,var(--blue),var(--panel) 70%)}
+.g2{background:linear-gradient(160deg,var(--cyan),var(--panel) 75%)}
+.g3{background:linear-gradient(160deg,#1B3A7A,var(--bg) 75%)}
+.g4{background:linear-gradient(160deg,var(--card),var(--blue) 140%)}
+.g5{background:linear-gradient(160deg,var(--panel),var(--cyan) 160%)}
+.promo-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.promo-card .k{font-size:12px;color:var(--cyan);font-weight:600}
+.promo-card .t{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700}
+.promo-card .d{font-size:13px;color:var(--muted);line-height:1.5}
+footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--dim)}
+footer p{margin:0;line-height:1.6}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;padding:16px}
+  .side .label{width:100%}
+  .hero{grid-template-columns:1fr;padding:28px}
+  .hero h1{font-size:38px}
+  .hero-cards{grid-template-columns:1fr}
+  .card.promo{grid-column:auto}
+  .main{padding:24px 16px 40px}
+  .topbar{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark"><i></i></div>
+    <span class="wordmark">Cobalto<span>Play</span></span>
+    <span class="badge">Demo</span>
+  </div>
+  <nav class="topnav">
+    <a href="#deportes">Deportes</a>
+    <a href="#casino">Casino</a>
+    <a href="#promos">Promociones</a>
+    <a href="#deportes">En vivo</a>
+    <a href="#ayuda">Ayuda</a>
+  </nav>
+  <div class="actions">
+    <button class="btn-ghost">Ingresar</button>
+    <button class="btn-primary">Registrarse</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="side">
+    <div class="label">Menú</div>
+    <a href="#" class="active">Inicio</a>
+    <a href="#deportes">Deportes</a>
+    <a href="#deportes">En vivo</a>
+    <a href="#casino">Casino</a>
+    <a href="#casino">Juegos originales</a>
+    <a href="#promos">Promociones</a>
+    <hr>
+    <div class="label">Mi cuenta</div>
+    <a href="#">Billetera demo</a>
+    <a href="#">Mis apuestas</a>
+    <a href="#">Juego responsable</a>
+  </aside>
+
+  <main class="main">
+
+    <section class="hero">
+      <div class="hero-text">
+        <span class="pill">Créditos ficticios · Versión de prueba</span>
+        <h1>Juega con estilo,<br>sin dinero real.</h1>
+        <p>Explorá deportes, casino y juegos originales con tu saldo de práctica. Así se ve la plataforma antes de habilitar apuestas reales.</p>
+        <div class="cta-row">
+          <button class="btn-big">Crear cuenta de prueba</button>
+          <button class="btn-big-ghost">Ver juegos</button>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="card">
+          <small>Saldo de práctica</small>
+          <span class="big">10.000 cr</span>
+          <small style="color:var(--cyan)">Créditos ficticios</small>
+        </div>
+        <div class="card">
+          <small>Juego destacado</small>
+          <span class="title">Cobalto Rush</span>
+          <span class="sub">Slot original · 96% RTP de ejemplo</span>
+        </div>
+        <div class="card promo">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <small style="color:var(--cyan);font-weight:600">Promoción de bienvenida</small>
+            <span class="title" style="font-size:20px">+500 cr de regalo</span>
+          </div>
+          <small>Ejemplo de promoción</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="deportes" style="display:flex;flex-direction:column;gap:18px">
+      <div class="section-head">
+        <div>
+          <h2>Eventos destacados</h2>
+          <p class="note">Partidos y cuotas de ejemplo, no reflejan eventos reales.</p>
+        </div>
+        <div class="chips">
+          <span class="chip on">Fútbol</span>
+          <span class="chip">Básquet</span>
+          <span class="chip">Tenis</span>
+          <span class="chip">UFC</span>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="match">
+          <span class="meta">Fútbol · Liga ejemplo · 21:00</span>
+          <span class="name">Equipo A vs Equipo B</span>
+          <div class="odds three">
+            <button class="odd"><span>1</span><b>2.10</b></button>
+            <button class="odd"><span>X</span><b>3.40</b></button>
+            <button class="odd"><span>2</span><b>3.15</b></button>
+          </div>
+        </div>
+        <div class="match">
+          <span class="meta">Básquet · Liga ejemplo · 22:30</span>
+          <span class="name">Equipo C vs Equipo D</span>
+          <div class="odds two">
+            <button class="odd"><span>Local</span><b>1.85</b></button>
+            <button class="odd"><span>Visitante</span><b>1.95</b></button>
+          </div>
+        </div>
+        <div class="match">
+          <span class="meta live">En vivo · Tenis ejemplo</span>
+          <span class="name">Jugador E vs Jugador F</span>
+          <div class="odds two">
+            <button class="odd"><span>Set 2</span><b>1.62</b></button>
+            <button class="odd"><span>Partido</span><b>2.30</b></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="casino" style="display:flex;flex-direction:column;gap:18px">
+      <div class="section-head">
+        <h2>Casino demo</h2>
+        <a href="#casino" style="font-size:14px;color:var(--cyan);font-weight:600">Ver todo el catálogo →</a>
+      </div>
+      <div class="games">
+        <div class="game g1"><span class="tag">Original</span><span class="gname">Cobalto Rush</span></div>
+        <div class="game g2"><span class="tag">Slot</span><span class="gname">Faros Dorados</span></div>
+        <div class="game g3"><span class="tag">Ruleta</span><span class="gname">Ruleta Cobalto</span></div>
+        <div class="game g4"><span class="tag">Blackjack</span><span class="gname">Blackjack 21</span></div>
+        <div class="game g5"><span class="tag">En vivo</span><span class="gname">Baccarat Live</span></div>
+      </div>
+    </section>
+
+    <section id="promos" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:28px;font-weight:700">Promociones</h2>
+      <div class="grid">
+        <div class="promo-card">
+          <span class="k">Bienvenida</span>
+          <span class="t">Crédito de práctica extra</span>
+          <span class="d">Ejemplo de texto de promoción. Las condiciones reales se definirán antes de publicar.</span>
+        </div>
+        <div class="promo-card">
+          <span class="k">Semanal</span>
+          <span class="t">Torneo de práctica</span>
+          <span class="d">Ejemplo de torneo con premios en créditos ficticios.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer id="ayuda">
+      <p>Cobalto Play es una demostración con créditos ficticios. No se aceptan depósitos ni se pagan premios en dinero real. Juego responsable: establecé límites y pedí ayuda si el juego deja de ser un entretenimiento.</p>
+      <nav>
+        <a href="#">Términos</a><a href="#">Privacidad</a><a href="#">Juego responsable</a><a href="#">Contacto</a>
+      </nav>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
